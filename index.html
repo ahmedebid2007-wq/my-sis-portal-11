@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GU Portal - Official Grades</title>
+    <style>
+        :root {
+            --primary-blue: #1a237e;
+            --dark-header: #263238;
+            --light-bg: #f8f9fa;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+
+        .top-nav {
+            background-color: var(--dark-header);
+            color: white;
+            padding: 8px 15px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .page-container {
+            display: none;
+            padding: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .active { display: block; }
+
+        .section-header {
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 5px;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        .info-row {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: -1px;
+        }
+
+        .course-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .course-code {
+            font-weight: bold;
+            font-size: 14px;
+            color: #000;
+            text-align: left;
+            display: block;
+        }
+
+        .course-details {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .btn-back {
+            background: #eee;
+            border: 1px solid #ccc;
+            padding: 5px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        /* تسجيل الدخول */
+        .login-screen {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+        }
+        .login-form { width: 85%; max-width: 350px; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; }
+        .login-btn { width: 100%; padding: 12px; background: var(--primary-blue); color: white; border: none; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <span>عرض التقديرات</span>
+        <span>GU Academic Records SSS ⏏</span>
+    </div>
+
+    <div id="login-page" class="active">
+        <div class="login-screen">
+            <div class="login-form">
+                <h2 style="color: var(--primary-blue);">Galala University</h2>
+                <p style="font-size: 14px; color: #666;">يرجى إدخال بيانات الطالب</p>
+                <input type="text" id="uid" placeholder="اسم المستخدم (ID)">
+                <input type="password" id="ups" placeholder="كلمة المرور">
+                <button class="login-btn" onclick="login()">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="term-page" class="page-container">
+        <div class="section-header">تحديد قيمة</div>
+        <div class="info-row" onclick="showGrades('fall')">
+            <div><strong>Fall 2025-2026</strong><br><small>Undergraduate</small></div>
+            <div style="color:#ccc">›</div>
+        </div>
+    </div>
+
+    <div id="grades-page" class="page-container">
+        <button class="btn-back" onclick="showPage('term-page')">تغيير التيرم</button>
+        <div style="text-align: left; font-weight: bold; margin-bottom: 10px;">Fall 2025-2026</div>
+        
+        <div class="section-header">عرض التقديرات</div>
+        <div class="info-row">
+            <span>GPA للفصل</span>
+            <span style="font-weight: bold;">3.368</span>
+        </div>
+        <div class="info-row">
+            <span>GPA التراكمي</span>
+            <span style="font-weight: bold;">3.368</span>
+        </div>
+
+        <div class="section-header">7 صف/صفوف</div>
+
+        <div id="courses-list">
+            <div class="course-card">
+                <span class="course-code">BMS 101 - BMS101</span>
+                <div class="course-details">
+                    <span>الوحدات: 3.00</span>
+                    <span>التقدير: B+</span>
+                    <span>نقاط التقدير: 9900</span>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <span class="course-code">CHE 141 - CHE141</span>
+                <div class="course-details">
+                    <span>الوحدات: 3.00</span>
+                    <span>التقدير: B+</span>
+                    <span>نقاط التقدير: 9900</span>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <span class="course-code">COM 11 - COM011</span>
+                <div class="course-details">
+                    <span>الوحدات: 2.00</span>
+                    <span>التقدير: A-</span>
+                    <span>نقاط التقدير: 7400</span>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <span class="course-code">LAN 10 - LAN010</span>
+                <div class="course-details">
+                    <span>الوحدات: 2.00</span>
+                    <span>التقدير: B+</span>
+                    <span>نقاط التقدير: 6600</span>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <span class="course-code">LAN 18 - LAN018</span>
+                <div class="course-details">
+                    <span>الوحدات: 2.00</span>
+                    <span>التقدير: A</span>
+                    <span>نقاط التقدير: 8000</span> </div>
+            </div>
+
+            <div class="course-card">
+                <span class="course-code">MAT 111 - MAT111</span>
+                <div class="course-details">
+                    <span>الوحدات: 3.00</span>
+                    <span>التقدير: B+</span>
+                    <span>نقاط التقدير: 9900</span>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <span class="course-code">PHY 101 - PHY101</span>
+                <div class="course-details">
+                    <span>الوحدات: 3.00</span>
+                    <span>التقدير: A-</span>
+                    <span>نقاط التقدير: 11100</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const id = document.getElementById('uid').value;
+            const ps = document.getElementById('ups').value;
+            if(id === "225128187" && ps === "SGLBID3F") {
+                showPage('term-page');
+            } else {
+                alert("بيانات الدخول غير صحيحة");
+            }
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('.page-container, #login-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function showGrades(term) {
+            showPage('grades-page');
+        }
+    </script>
+</body>
+</html>
